@@ -8,11 +8,11 @@
     />
     <meta name="theme-color" content="#171426" />
     <title>Fiba Basket</title>
-    <script type="module" crossorigin src="/fiba-play/assets/index-BXVEfbEH.js"></script>
+    <script type="module" crossorigin src="/fiba-play/assets/index-Ggxq_bPl.js"></script>
     <link rel="modulepreload" crossorigin href="/fiba-play/assets/preload-helper-DkBbgsYv.js">
     <link rel="modulepreload" crossorigin href="/fiba-play/assets/three-core-CIWDbPWM.js">
-    <link rel="modulepreload" crossorigin href="/fiba-play/assets/ball-panels-D2L7X1AQ.js">
-    <link rel="stylesheet" crossorigin href="/fiba-play/assets/index-BTBcEtns.css">
+    <link rel="modulepreload" crossorigin href="/fiba-play/assets/ball-panels-DRTOD7Vo.js">
+    <link rel="stylesheet" crossorigin href="/fiba-play/assets/index-D8f1ItxR.css">
   </head>
   <body>
     <main id="app" class="shell">
@@ -40,9 +40,7 @@
             In på<br />
             <em>planen.</em>
           </h1>
-          <p class="intro-copy">
-            Välj landslag och nummer. Spela fem mot fem på helplan!
-          </p>
+          <p class="intro-copy">Välj landslag och nummer. Spela på helplan!</p>
           <div class="customize">
             <fieldset>
               <legend>Landslag</legend>
@@ -121,7 +119,7 @@
               </div>
               <div class="game-clock">
                 <span id="period">Period 1/4</span
-                ><strong id="clock">2:00</strong>
+                ><strong id="clock">5:00</strong>
               </div>
               <div id="away-card" class="score-team away">
                 <div class="score-total">
@@ -178,8 +176,16 @@
           <div id="viewport" class="court-viewport">
             <div class="lobby-arena">
               <div class="arena-title">
-                <span class="label"><i></i> Avicii Arena</span
-                ><span class="arena-mode">5 MOT 5</span>
+                <span class="label"><i></i> Avicii Arena</span>
+                <button
+                  id="lobby-match-format"
+                  class="arena-mode"
+                  type="button"
+                  title="Byt spelformat"
+                  disabled
+                >
+                  5 mot 5
+                </button>
               </div>
               <div class="arena-caption">
                 <div>
@@ -281,6 +287,20 @@
             <legend>Före matchen</legend>
             <p id="settings-next-match">Gäller från nästa match.</p>
             <label>
+              Spelformat
+              <select
+                id="settings-match-format"
+                aria-describedby="settings-match-format-lock"
+              >
+                <option value="2">2 mot 2</option>
+                <option value="3">3 mot 3</option>
+                <option value="5" selected>5 mot 5</option>
+              </select>
+            </label>
+            <p id="settings-match-format-lock" hidden>
+              Spelformatet är låst under matchen.
+            </p>
+            <label>
               Formering
               <input
                 id="settings-lineup"
@@ -292,6 +312,21 @@
             <label>
               Nationalsånger
               <input id="settings-anthems" type="checkbox" role="switch" />
+            </label>
+            <label>
+              Kvartslängd
+              <select id="settings-quarter-minutes">
+                <option value="1">1 minut</option>
+                <option value="2">2 minuter</option>
+                <option value="3">3 minuter</option>
+                <option value="4">4 minuter</option>
+                <option value="5" selected>5 minuter</option>
+                <option value="6">6 minuter</option>
+                <option value="7">7 minuter</option>
+                <option value="8">8 minuter</option>
+                <option value="9">9 minuter</option>
+                <option value="10">10 minuter</option>
+              </select>
             </label>
           </fieldset>
           <fieldset>
